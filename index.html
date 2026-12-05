@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anh xin lỗi em</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Be+Vietnam+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Be Vietnam Pro',Arial,sans-serif;color:#fff;overflow-x:hidden;line-height:1.7;
+ text-shadow:0 2px 10px rgba(0,0,0,.9);background:linear-gradient(-45deg,#12061f,#3b0d4a,#7a1f5c,#1b1045);background-size:400% 400%;animation:bg 18s ease infinite}
+@keyframes bg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px;text-align:center;position:relative;z-index:1}
+h1,h2{font-family:'Dancing Script',cursive;line-height:1.3}
+h1{font-size:clamp(3rem,10vw,6.5rem);background:linear-gradient(90deg,#ffd1e8,#ff6fae,#c9a7ff,#ffd1e8);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bg 6s linear infinite;padding:0 10px;text-shadow:none;filter:drop-shadow(0 3px 8px #000)}
+h2{font-size:clamp(2.2rem,6vw,3.5rem);margin-bottom:28px;color:#ffd1e8}
+.heart{font-size:90px;animation:beat 1.3s infinite;filter:drop-shadow(0 0 30px #ff4f9a)}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:28px;padding:34px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.letter{max-width:680px;width:100%;min-height:300px;text-align:left;white-space:pre-line;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;max-width:900px;width:100%}
+.card{transition:.4s}.card:hover{transform:translateY(-10px);background:rgba(255,111,174,.2)}
+.card span{font-size:44px;display:block;margin-bottom:10px}
+button{font:600 1rem 'Be Vietnam Pro',Arial,sans-serif;border:0;border-radius:50px;padding:15px 34px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#ff4f9a,#9b5cff);box-shadow:0 10px 30px rgba(255,79,154,.45);transition:.25s}
+button:hover{filter:brightness(1.15)}
+.ghost{background:rgba(255,255,255,.14);box-shadow:none}
+.row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:28px}
+.photos{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin-bottom:34px}
+.photos figure{background:#fff;padding:10px 10px 30px;border-radius:8px;box-shadow:0 15px 40px rgba(0,0,0,.4);transform:rotate(-4deg);transition:.35s}
+.photos figure:nth-child(even){transform:rotate(4deg)}
+.photos figure:hover{transform:rotate(0) scale(1.08)}
+.photos img{display:block;width:auto;height:auto;max-width:min(320px,80vw);max-height:360px}
+#result{margin-top:30px;max-width:520px;display:none}
+.reveal{opacity:0;transform:translateY(50px);transition:1s}
+.reveal.show{opacity:1;transform:none}
+#cho{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:24px;text-align:center;background:radial-gradient(circle,#5a1747,#12061f 75%);opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+#cho.hien{opacity:1;visibility:visible}
+#cauCho{font:700 clamp(1.8rem,6vw,3rem)/1.5 'Dancing Script',cursive;color:#ffd1e8;min-height:3em;max-width:700px;display:flex;align-items:center;transition:opacity .6s}
+.thanh{width:min(320px,75vw);height:8px;border-radius:8px;background:rgba(255,255,255,.15);overflow:hidden}
+#chay{height:100%;width:0;background:linear-gradient(90deg,#ff4f9a,#9b5cff)}
+#dau{overflow:hidden}
+#dau>:not(.ben){position:relative;z-index:2}
+.ben{position:absolute;top:0;bottom:0;width:23%;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;pointer-events:none}
+.ben.trai{left:1%}.ben.phai{right:1%}
+.khung{width:min(78%,200px,24vh);aspect-ratio:4/5;padding:8px 8px 26px;box-shadow:0 14px 35px rgba(0,0,0,.5);animation:lac 5s ease-in-out infinite alternate}
+.khung div{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border:2px dashed #d58aac;color:#9b3d68;font-size:.75rem;text-shadow:none;word-break:break-all;overflow:hidden;background:#fff0f6}
+.khung img{width:100%;height:100%;object-fit:cover}
+@keyframes lac{from{translate:0 -6px}to{translate:0 8px}}
+@media (max-width:800px){
+ #dau{padding-top:210px;padding-bottom:210px}
+ .ben{width:50%;display:block}.ben.trai{left:0}.ben.phai{right:0}
+ .khung{position:absolute;width:min(62%,120px);left:19%}
+ .khung:nth-child(1){top:20px}.khung:nth-child(n+2){bottom:20px}.khung:nth-child(n+3){display:none}
+}
+.glass.letter{background:linear-gradient(#fffaf3,#ffeef3);color:#4a2038;text-shadow:none;border-radius:14px;line-height:2;font-size:1.1rem;border:8px double #f3a9c4}
+.lat{font:inherit;width:100%;min-height:170px;border-radius:24px;padding:22px;background:rgba(40,8,40,.65);border:1px solid rgba(255,180,215,.4);box-shadow:none;line-height:1.6;text-shadow:0 2px 8px #000}
+.lat span{display:block;font-size:44px;margin-bottom:8px}
+.lat.mo{background:linear-gradient(135deg,#c2407f,#6b3bb5)}
+#dem{font:700 clamp(3rem,12vw,6rem)/1.2 'Dancing Script',cursive;color:#ffd1e8}
+#om{width:170px;height:170px;border-radius:50%;font-size:80px;padding:0;margin:30px 0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:conic-gradient(#ff4f9a calc(var(--p,0)*1%),rgba(255,255,255,.15) 0)}
+#loiOm{font:700 clamp(1.7rem,5vw,2.6rem)/1.5 'Dancing Script',cursive;color:#ffd1e8;max-width:620px;min-height:4.5em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<section id="dau">
+  <div class="ben trai" id="benTrai"></div>
+  <div class="ben phai" id="benPhai"></div>
+  <div class="heart">💗</div>
+  <h1 id="title"></h1>
+  <p>Anh biết lần này anh đã sai rất nhiều.<br>Chỉ xin em dành cho anh vài phút thôi.</p>
+  <div class="row"><button onclick="moThu()">Mở lá thư 💌</button></div>
+</section>
+
+<div id="cho">
+  <div class="heart">💞</div>
+  <p id="cauCho" aria-live="polite"></p>
+  <div class="thanh"><div id="chay"></div></div>
+</div>
+
+<div id="noidung" hidden>
+<section id="thu">
+  <h2>Lá thư gửi em</h2>
+  <div class="photos" id="photos"></div>
+  <div class="glass letter reveal" id="letter"></div>
+</section>
+
+<section>
+  <h2>Những điều anh yêu ở em</h2>
+  <p>Chạm vào từng ô nha</p>
+  <div class="grid" id="dieuYeu" style="margin-top:28px"></div>
+</section>
+
+<section id="phanDem" hidden>
+  <h2>Mình đã bên nhau</h2>
+  <div id="dem"></div>
+  <p>Và anh muốn đếm tiếp thật nhiều ngày nữa cùng em.</p>
+</section>
+
+<section>
+  <h2>Một cái ôm gửi em</h2>
+  <p>Nhấn giữ cái ôm một chút nha</p>
+  <button id="om" aria-label="Nhấn giữ để nhận cái ôm">🤗</button>
+  <p id="loiOm" aria-live="polite"></p>
+</section>
+
+<section>
+  <h2>Anh hứa sẽ sửa đổi</h2>
+  <div class="grid">
+    <div class="glass card reveal"><span>👂</span><b>Quan tâm em</b><p>Anh sẽ cố gắng hết mức để quan tâm hỏi han emm</p></div>
+    <div class="glass card reveal"><span>🤝</span><b>Anh xin lỗi</b><p>Anh xin lỗi Chang nhiều lắm</p></div>
+    <div class="glass card reveal"><span>🌱</span><b>Anh sẽ thay đổi bằng hành động</b><p>Không chỉ hứa. Anh sẽ để em thấy qua từng ngày.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Em có thể cho anh một cơ hội không?</h2>
+  <p>Em trả lời thế nào anh cũng tôn trọng.</p>
+  <div class="row">
+    <button onclick="answer(0)">Em tha lỗi cho anh  💕</button>
+    <button class="ghost" onclick="answer(1)">Em suy nghĩ thêm</button>
+  </div>
+  <div class="glass" id="result"></div>
+</section>
+</div>
+<script>
+const ANH_NEN = "photochang.jpg";
+const ANH_TRONG_THU = ["aomua.jpg", "yeue.jpg"];
+const ANH_BEN_TRAI = ["cucmui.jpg", "anhdep.jpg"];
+const ANH_BEN_PHAI = ["ngau.jpg", "vannghe.jpg"];
+const DO_TOI_NEN = 0.15;
+
+const TIEU_DE = "Anh xin lỗi em";
+const LA_THU = `Gửi em yêu,
+
+Anh xin lỗi. Anh đã làm cho chang buồn và chang đã khóc, anh đã suy nghĩ và cảm thấy anh quá đáng, anh suy nghĩ lại thì lúc đó mình nên bỏ chuyện làm bài qua 1 bên và chú ý hỏi han tới em, quan tâm em, anh xin lỗi em nhiều lắm ạ, em đừng bỏ anh em bỏ anh là anh rất là buồn từ hồi trưa giờ anh nhắn em và điện anh không thấy em nhắn lại anh nghĩ là em đang dận anh rất nhiều nhưng anh thử điện em thì em lại không có mạng. Anh không biết là em tắt thông báo hay điện thoại của em bị gì anh muốn em rep tin nhắn để anh đỡ lo lắng hơn ạ. anh xin lỗi em :(((((((((((((((((( Anh yêu em, Tường thương Chang lắm`;
+const TRA_LOI = [
+  "Anh xin lỗi ạ, lần này anh sẽ cố gắng hết mức để chuộc lỗi của anh",
+  "Anh hiểu ạ. Em cứ suy nghĩ đi anh sẽ chờ🤍"
+];
+const CAU_CHO = [
+  "Chang ơi, đợi anh một chút nha...",
+  "Anh nhớ em lắm cục vàng ơi",
+  "Anh buồn vì đã làm em khóc 🥺",
+  "Đây là những điều anh muốn nói với em 💌"
+];
+const GIAY_MOI_CAU = 3;
+const NGAY_YEU = "2025-01-25";
+const DIEU_ANH_YEU = [
+  ["😊", "Anh nhớ em", "Anh làm ra trang web này để mong embe tha lỗi ạ."],
+  ["🥺", "Xin lỗi em", "Anh xin lỗi vì đã làm ebe buồn và thất vọng."],
+  ["🌷", "Anh yêu em", "Anh rất rất nhớ em huuhu."]
+];
+const LOI_OM = "Ôm Chang một cái thật chặt. Anh xin lỗi vì đã làm em khóc. Anh thương em nhiều lắm 💗";
+
+document.getElementById('title').textContent = TIEU_DE;
+document.title = TIEU_DE;
+
+if(ANH_NEN){
+  const img = new Image();
+  img.onload = () => {
+    const url = 'url("' + encodeURI(ANH_NEN) + '")';
+    const khung = document.createElement('div');
+    khung.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;overflow:hidden;background:#12061f';
+    [['cover','blur(22px) brightness(.7)','-40px'], ['contain','none','0']].forEach(([co, loc, le]) => {
+      const l = document.createElement('div');
+      l.style.cssText = 'position:absolute;inset:' + le + ';background:center/' + co + ' no-repeat;filter:' + loc;
+      l.style.backgroundImage = url;
+      khung.append(l);
+    });
+    const toi = document.createElement('div');
+    toi.style.cssText = 'position:absolute;inset:0;background:rgba(18,6,31,' + DO_TOI_NEN + ')';
+    khung.append(toi);
+    document.body.style.animation = 'none';
+    document.body.prepend(khung);
+  };
+  img.src = encodeURI(ANH_NEN);
+}
+ANH_TRONG_THU.forEach(ten => {
+  const f = document.createElement('figure'), img = new Image();
+  img.alt = 'Ảnh kỷ niệm';
+  img.onerror = () => f.remove();
+  img.src = encodeURI(ten);
+  f.append(img);
+  document.getElementById('photos').append(f);
+});
+
+const ngauNhien = (a, b) => a + Math.random() * (b - a);
+const MAU_KHUNG = ['#ffffff', '#ffd1e8', '#e5d4ff', '#fff1c9'];
+[['benTrai', ANH_BEN_TRAI], ['benPhai', ANH_BEN_PHAI]].forEach(([id, ds]) => ds.forEach(ten => {
+  const k = document.createElement('figure'), o = document.createElement('div'), img = new Image();
+  k.className = 'khung';
+  k.style.background = MAU_KHUNG[Math.random() * MAU_KHUNG.length | 0];
+  k.style.rotate = ngauNhien(-12, 12) + 'deg';
+  k.style.marginLeft = ngauNhien(-6, 6) + '%';
+  k.style.borderRadius = ngauNhien(4, 22) + 'px';
+  k.style.animationDelay = -ngauNhien(0, 5) + 's';
+  o.textContent = ten;
+  img.alt = 'Ảnh của hai đứa';
+  img.onload = () => { o.textContent = ''; o.style.border = 0; o.append(img); };
+  img.src = encodeURI(ten);
+  k.append(o);
+  document.getElementById(id).append(k);
+}));
+
+DIEU_ANH_YEU.forEach(([bieuTuong, ten, loi]) => {
+  const b = document.createElement('button'), icon = document.createElement('span'), chu = document.createElement('div');
+  b.className = 'lat'; icon.textContent = bieuTuong; chu.textContent = ten; b.append(icon, chu);
+  b.onclick = () => { const mo = b.classList.toggle('mo'); chu.textContent = mo ? loi : ten; };
+  document.getElementById('dieuYeu').append(b);
+});
+
+if(NGAY_YEU){
+  const so = Math.floor((Date.now() - new Date(NGAY_YEU + 'T00:00:00')) / 86400000);
+  if(so >= 0){ document.getElementById('dem').textContent = so + ' ngày'; document.getElementById('phanDem').hidden = false; }
+}
+
+const om = document.getElementById('om');
+let tienDo = 0, henGio = null;
+function giu(){
+  if(henGio || tienDo >= 100) return;
+  henGio = setInterval(() => {
+    om.style.setProperty('--p', tienDo += 2);
+    if(tienDo >= 100){
+      tha(); document.getElementById('loiOm').textContent = LOI_OM;
+      for(let k=0;k<70;k++) parts.push(heart(true));
+    }
+  }, 40);
+}
+function tha(){
+  clearInterval(henGio); henGio = null;
+  if(tienDo < 100) om.style.setProperty('--p', tienDo = 0);
+}
+om.addEventListener('pointerdown', giu);
+['pointerup','pointerleave','pointercancel','keyup','blur'].forEach(t => om.addEventListener(t, tha));
+om.addEventListener('keydown', e => { if(e.key === ' ' || e.key === 'Enter') giu(); });
+om.addEventListener('contextmenu', e => e.preventDefault());
+
+const box = document.getElementById('letter');
+let typing = false, i = 0;
+function type(){ box.textContent = LA_THU.slice(0, ++i); if(i < LA_THU.length) setTimeout(type, 35); }
+
+const io = new IntersectionObserver(list => list.forEach(e => {
+  if(!e.isIntersecting) return;
+  e.target.classList.add('show');
+  if(e.target === box && !typing){ typing = true; type(); }
+}), {threshold:.2});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const c = document.getElementById('sky'), x = c.getContext('2d');
+let parts = [];
+function size(){ c.width = innerWidth; c.height = innerHeight; }
+addEventListener('resize', size); size();
+function heart(burst){
+  return {x:Math.random()*c.width, y:burst ? c.height*(.5+Math.random()*.5) : c.height+20,
+    s:10+Math.random()*(burst?26:14), v:(burst?2:.4)+Math.random()*(burst?4:1),
+    a:.25+Math.random()*.6, p:Math.random()*6, e:['💗','💖','🌸','✨'][Math.random()*4|0]};
+}
+function loop(){
+  x.clearRect(0,0,c.width,c.height);
+  if(Math.random() < .08) parts.push(heart(false));
+  parts = parts.filter(h => h.y > -40);
+  parts.forEach(h => { h.y -= h.v; h.p += .02; x.globalAlpha = h.a; x.font = h.s+'px serif'; x.fillText(h.e, h.x+Math.sin(h.p)*20, h.y); });
+  requestAnimationFrame(loop);
+}
+loop();
+
+let daBam = false;
+function moThu(){
+  const noiDung = document.getElementById('noidung');
+  if(daBam){
+    if(!noiDung.hidden) document.getElementById('thu').scrollIntoView({behavior:'smooth'});
+    return;
+  }
+  daBam = true;
+  const man = document.getElementById('cho'), cau = document.getElementById('cauCho'), chay = document.getElementById('chay');
+  man.classList.add('hien');
+  document.body.style.overflow = 'hidden';
+  const tong = CAU_CHO.length * GIAY_MOI_CAU * 1000;
+  chay.animate([{width:'0%'},{width:'100%'}], {duration:tong, fill:'forwards'});
+  let k = 0;
+  (function doiCau(){
+    if(k < CAU_CHO.length){
+      cau.style.opacity = 0;
+      setTimeout(() => { cau.textContent = CAU_CHO[k++]; cau.style.opacity = 1; }, 600);
+      setTimeout(doiCau, GIAY_MOI_CAU * 1000);
+    } else {
+      document.body.style.overflow = '';
+      noiDung.hidden = false;
+      document.getElementById('thu').scrollIntoView({behavior:'instant'});
+      man.classList.remove('hien');
+    }
+  })();
+}
+
+function answer(n){
+  const r = document.getElementById('result');
+  r.style.display = 'block';
+  r.textContent = TRA_LOI[n];
+  if(n === 0) for(let k=0;k<90;k++) parts.push(heart(true));
+}
+</script>
+</body>
+</html>
